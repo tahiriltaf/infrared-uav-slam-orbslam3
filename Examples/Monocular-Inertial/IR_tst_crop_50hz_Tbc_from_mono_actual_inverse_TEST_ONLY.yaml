@@ -1,0 +1,158 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters. Adjust them!
+#--------------------------------------------------------------------------------------------
+File.version: "1.0"
+
+# Camera.type: "PinHole"
+
+# # Camera calibration and distortion parameters (OpenCV) 
+# # Camera1.fx: 458.654
+# # Camera1.fy: 457.296
+# # Camera1.cx: 367.215
+# # Camera1.cy: 248.375
+
+# # Camera1.k1: -0.28340811
+# # Camera1.k2: 0.07395907
+# # Camera1.p1: 0.00019359
+# # Camera1.p2: 1.76187114e-05
+# Camera1.fx: 500.0
+# Camera1.fy: 500.0
+# Camera1.cx: 320.0
+# Camera1.cy: 256.0
+
+# Camera1.k1: 0.0
+# Camera1.k2: 0.0
+# Camera1.p1: 0.0
+# Camera1.p2: 0.0
+
+# # Camera resolution
+# Camera.width: 640
+# Camera.height: 512
+
+# Camera.newWidth: 640
+# Camera.newHeight: 512
+
+# # Camera frames per second 
+# Camera.fps: 25
+
+# # Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
+# Camera.RGB: 1
+
+# # Transformation from camera to body-frame (imu)
+# IMU.T_b_c1: !!opencv-matrix
+#    rows: 4
+#    cols: 4
+#    dt: f
+#    data: [0.0148655429818, -0.999880929698, 0.00414029679422, -0.0216401454975,
+#          0.999557249008, 0.0149672133247, 0.025715529948, -0.064676986768,
+#         -0.0257744366974, 0.00375618835797, 0.999660727178, 0.00981073058949,
+#          0.0, 0.0, 0.0, 1.0]
+
+Camera.type: "KannalaBrandt8"
+
+Camera1.fx: 441.275387
+Camera1.fy: 441.146944
+Camera1.cx: 317.325829
+Camera1.cy: 256.280533
+
+Camera1.k1: -0.46426264655
+Camera1.k2: 0.211776267077
+Camera1.k3: -0.001278768883363252
+Camera1.k4: 4.354278000624538e-05
+
+Camera.width: 640
+Camera.height: 512
+
+Camera.newWidth: 640
+Camera.newHeight: 512
+
+Camera.fps: 25
+Camera.RGB: 0
+
+# # Transformation from camera to body-frame (imu)
+# IMU.T_b_c1: !!opencv-matrix
+#    rows: 4
+#    cols: 4
+#    dt: f
+#    data: [-0.026826930508820, 0.999636528424642, 0.002669613942708, 0.000707120100235,
+#           -0.031685011654318, -0.003519547858666, 0.999491707228897, 0.000559482624246,
+#            0.999137816237549, 0.026728707825084, 0.031767913719043, 0.000797549096561,
+#            0.0, 0.0, 0.0, 1.0]
+
+
+# IMU.T_b_c1: !!opencv-matrix
+#    rows: 4
+#    cols: 4
+#    dt: f
+#    data: [0.0, 1.0, 0.0, 0.000707120100235,
+#           0.0, 0.0, 1.0, 0.000559482624246,
+#           1.0, 0.0, 0.0, 0.000797549096561,
+#           0.0, 0.0, 0.0, 1.0]
+
+IMU.T_b_c1: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [0.035879802226821, -0.996378439972236, 0.077088547467547, -0.064422606008134,
+          -0.477665884370684, -0.084854717858949, -0.874434091150070, -0.007246069414600,
+          0.877808602544162, -0.005448046950083, -0.478980559192013, 0.023342691841347,
+          0.0, 0.0, 0.0, 1.0]
+
+# IMU.T_b_c1: !!opencv-matrix
+#    rows: 4
+#    cols: 4
+#    dt: f
+#    data: [-0.031685011654318, -0.003519547858666, 0.999491707228897, 0.000559482624246,
+#           -0.026826930508820, 0.999636528424642, 0.002669613942708, 0.000707120100235,
+#           -0.999137816237549, -0.026728707825084, -0.031767913719043, -0.000797549096561,
+#            0.0, 0.0, 0.0, 1.0]
+
+# IMU noise
+IMU.NoiseGyro: 1.7e-2 #1.6968e-04
+IMU.NoiseAcc: 2.0000e-1 #2.0e-3
+IMU.GyroWalk: 1.9393e-03 #   1.9393e-05
+IMU.AccWalk: 3.0000e-01 # 3e-03
+IMU.Frequency:  50.0 #200.0
+
+# IMU.NoiseGyro: 1.7e-5 #1.6968e-04
+# IMU.NoiseAcc: 2.0000e-4 #2.0e-3
+# IMU.GyroWalk: 1.9393e-05 
+# IMU.AccWalk: 3.0000e-04 # 3e-03
+# IMU.Frequency:  50.0 #200.0
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+# ORB Extractor: Number of features per image
+ORBextractor.nFeatures: 1000 # 1000
+
+# ORB Extractor: Scale factor between levels in the scale pyramid 	
+ORBextractor.scaleFactor: 1.2
+
+# ORB Extractor: Number of levels in the scale pyramid	
+ORBextractor.nLevels: 8
+
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
+# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
+# You can lower these values if your images have low contrast			
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -3.5 # -1.8
+Viewer.ViewpointF: 500.0
+

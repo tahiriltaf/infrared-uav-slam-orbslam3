@@ -1,3 +1,12 @@
+# Infrared UAV SLAM Project Note
+
+This repository is based on ORB-SLAM3 and includes additional scripts, configuration files, and evaluation tools for infrared UAV monocular and monocular-inertial SLAM experiments.
+
+For project-specific instructions, see:
+
+[README_IR_UAV_SLAM.md](README_IR_UAV_SLAM.md)
+
+The original ORB-SLAM3 README continues below.
 # ORB-SLAM3
 
 ### V1.0, December 22th, 2021

@@ -91,3 +91,30 @@ my_settings.txt
 borrar/*
 
 */ExecMean.txt
+
+# Results and logs
+results/
+results_ir/
+*.log
+*.txt
+*.tum
+*.zip
+*.pdf
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE/system files
+.vscode/
+.idea/
+.DS_Store
+*Zone.Identifier
+
+# Windows downloaded-file metadata / alternate data streams
+*:Zone.Identifier
+*Zone.Identifier*
+Datasets/
+*Zone.Identifier
+Datasets/
+*Zone.Identifier

@@ -33,6 +33,7 @@
 
 #include <mutex>
 #include <chrono>
+#include <cstdlib> // hitahir
 
 
 using namespace std;
@@ -1580,6 +1581,57 @@ Sophus::SE3f Tracking::GrabImageMonocular(const cv::Mat &im, const double &times
         else
             cvtColor(mImGray,mImGray,cv::COLOR_BGRA2GRAY);
     }
+
+    // static cv::Ptr<cv::CLAHE> clahe = cv::createCLAHE(3.0, cv::Size(8,8)); // hitahir
+    // clahe->apply(mImGray, mImGray);
+
+    const char* frontend_mode_env = std::getenv("FRONTEND_MODE");
+    std::string frontend_mode = frontend_mode_env ? std::string(frontend_mode_env) : "none";
+
+    if(frontend_mode == "clahe")
+    {
+        static cv::Ptr<cv::CLAHE> clahe = cv::createCLAHE(3.0, cv::Size(8,8));
+        clahe->apply(mImGray, mImGray);
+    }
+    else if(frontend_mode == "clahe_denoise")
+    {
+        cv::medianBlur(mImGray, mImGray, 3);
+
+        static cv::Ptr<cv::CLAHE> clahe = cv::createCLAHE(3.0, cv::Size(8,8));
+        clahe->apply(mImGray, mImGray);
+    }
+    else if(frontend_mode == "clahe_unsharp")
+    {
+        static cv::Ptr<cv::CLAHE> clahe = cv::createCLAHE(3.0, cv::Size(8,8));
+        clahe->apply(mImGray, mImGray);
+
+        cv::Mat blurred;
+        cv::GaussianBlur(mImGray, blurred, cv::Size(3,3), 0);
+        cv::addWeighted(mImGray, 1.5, blurred, -0.5, 0, mImGray);
+    }
+    else if(frontend_mode == "clahe_denoise_unsharp")
+    {
+        cv::medianBlur(mImGray, mImGray, 3);
+
+        static cv::Ptr<cv::CLAHE> clahe = cv::createCLAHE(3.0, cv::Size(8,8));
+        clahe->apply(mImGray, mImGray);
+
+        cv::Mat blurred;
+        cv::GaussianBlur(mImGray, blurred, cv::Size(3,3), 0);
+        cv::addWeighted(mImGray, 1.5, blurred, -0.5, 0, mImGray);
+    }
+    else if(frontend_mode == "denoise")
+    {
+        cv::medianBlur(mImGray, mImGray, 3);
+    }
+    else if(frontend_mode == "unsharp")
+    {
+        cv::Mat blurred;
+        cv::GaussianBlur(mImGray, blurred, cv::Size(3,3), 0);
+        cv::addWeighted(mImGray, 1.5, blurred, -0.5, 0, mImGray);
+    }
+
+// end changes
 
     if (mSensor == System::MONOCULAR)
     {
